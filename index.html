@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Dent — стоматологічна клініка для дорослих у Львові</title>
+  <meta name="description" content="Star Dent у Львові — стоматологічна клініка для дорослих від 18 років. Діагностика, лікування, ортодонтія, відбілювання та протезування за записом.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top">
+        <img class="logo__image" src="img/logo.svg" alt="Логотип стоматологічної клініки Star Dent" width="40" height="40">
+        <span class="logo__text">Star Dent</span>
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle"> <!-- зберігає стан меню: відкрито чи закрито -->
+      <label class="burger" for="nav-toggle" aria-label="Відкрити меню"> <!-- клік по цій мітці перемикає прапорець -->
+        <span></span>
+      </label>
+
+      <nav class="header__nav" aria-label="Головне меню">
+        <ul class="menu">
+          <li><a class="menu__link" href="#top">Головна</a></li>
+          <li><a class="menu__link" href="#services">Послуги</a></li>
+          <li><a class="menu__link" href="#doctors">Лікарі</a></li>
+          <li><a class="menu__link" href="#pricing">Ціни</a></li>
+          <li><a class="menu__link" href="#results">Результати</a></li>
+          <li><a class="menu__link" href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary" href="#contacts">Записатися на прийом</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero__inner">
+          <h1 class="hero__title">Star Dent — стоматологічна клініка для дорослих у Львові</h1>
+          <p class="hero__text">Від комплексного чек-апу до протезування: лікуємо зуби й ясна, вирівнюємо прикус, повертаємо усмішку. Приймаємо дорослих пацієнтів від 18 років за попереднім записом.</p>
+          <a class="btn btn--primary hero__btn" href="#contacts">Записатися на прийом</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Послуги ===== -->
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="services__title">Наші послуги</h2>
+        <p class="services__subtitle">Повний цикл стоматологічної допомоги для дорослих</p>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><img src="img/file-scan.svg" alt="" width="24" height="24"></span>
+            <h3 class="card__title">Діагностика</h3>
+            <p class="card__text">Комплексний чек-ап, огляд і панорамний знімок зубів. Знаходимо проблеми, доки вони не болять.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><img src="img/bluetooth-connected.svg" alt="" width="24" height="24"></span>
+            <h3 class="card__title">Лікування зубів і ясен</h3>
+            <p class="card__text">Лікуємо карієс, кореневі канали й захворювання ясен. Робимо все, щоб зберегти ваші зуби.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><img src="img/smile.svg" alt="" width="24" height="24"></span>
+            <h3 class="card__title">Вирівнювання зубів</h3>
+            <p class="card__text">Брекети й елайнери для правильного прикусу та рівної усмішки.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><img src="img/sparkles.svg" alt="" width="24" height="24"></span>
+            <h3 class="card__title">Відбілювання</h3>
+            <p class="card__text">Професійне відбілювання, яке безпечно освітлює емаль.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><img src="img/crown.svg" alt="" width="24" height="24"></span>
+            <h3 class="card__title">Протезування</h3>
+            <p class="card__text">Коронки та інші конструкції, що повертають зубам форму й функцію.</p>
+          </article>
+
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><img src="img/circle-x.svg" alt="" width="24" height="24"></span>
+            <h3 class="card__title">Видалення зубів</h3>
+            <p class="card__text">Видаляємо зуби, коли їх неможливо зберегти. Працюємо під місцевою анестезією.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Лікарі ===== -->
+    <section class="doctors" id="doctors">
+      <div class="container">
+        <h2 class="doctors__title">Наші лікарі</h2>
+        <p class="doctors__subtitle">Досвідчені спеціалісти, які пояснюють кожен етап лікування</p>
+
+        <div class="cards">
+          <article class="card doctor">
+            <img class="doctor__photo" src="img/doctor-1.jpg" alt="Стоматолог-терапевт Олена Мартинюк" width="600" height="800" loading="lazy" decoding="async">
+            <div class="doctor__details">
+              <h3 class="card__title">Олена Мартинюк</h3>
+              <p class="card__text">Стоматолог-терапевт</p>
+              <p class="card__text">Стаж: 12 років</p>
+            </div>
+          </article>
+
+          <article class="card doctor">
+            <img class="doctor__photo" src="img/doctor-2.jpg" alt="Стоматолог-хірург Андрій Коваль" width="600" height="800" loading="lazy" decoding="async">
+            <div class="doctor__details">
+              <h3 class="card__title">Андрій Коваль</h3>
+              <p class="card__text">Стоматолог-хірург</p>
+              <p class="card__text">Стаж: 15 років</p>
+            </div>
+          </article>
+
+          <article class="card doctor">
+            <img class="doctor__photo" src="img/doctor-3.jpg" alt="Стоматолог-ортодонт Ірина Савчук" width="600" height="800" loading="lazy" decoding="async">
+            <div class="doctor__details">
+              <h3 class="card__title">Ірина Савчук</h3>
+              <p class="card__text">Стоматолог-ортодонт</p>
+              <p class="card__text">Стаж: 9 років</p>
+            </div>
+          </article>
+
+          <article class="card doctor">
+            <img class="doctor__photo" src="img/doctor-4.jpg" alt="Стоматолог-ортопед Максим Гнатюк" width="600" height="800" loading="lazy" decoding="async">
+            <div class="doctor__details">
+              <h3 class="card__title">Максим Гнатюк</h3>
+              <p class="card__text">Стоматолог-ортопед</p>
+              <p class="card__text">Стаж: 14 років</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <caption>Розклад прийому лікарів, актуальний з 1 листопада</caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Лікар</th>
+                <th scope="col">Дні прийому</th>
+                <th scope="col">Години</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <th scope="row">Олена Мартинюк</th>
+                <td>Пн, Ср, Пт</td>
+                <td>9:00–17:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Андрій Коваль</th>
+                <td>Вт, Чт, Сб</td>
+                <td>10:00–18:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Ірина Савчук</th>
+                <td>Пн–Пт</td>
+                <td>12:00–20:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Максим Гнатюк</th>
+                <td>Ср, Пт, Сб</td>
+                <td>9:00–15:00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Ціни ===== -->
+    <section class="pricing" id="pricing">
+      <video class="pricing__video"
+             src="video/pricing-bg.mp4"
+             poster="img/pricing-poster.jpg"
+             autoplay muted loop playsinline 
+             aria-hidden="true"></video> <!-- програми для незрячих пропускають відео-->
+      <div class="container">
+        <h2 class="pricing__title">Ціни</h2>
+        <p class="pricing__subtitle">Орієнтовна вартість. Точну суму лікар називає після огляду</p>
+
+        <div class="pricing__grid">
+          <article class="plan">
+            <h3 class="plan__name">Діагностика</h3>
+            <p class="plan__price"><span class="plan__from">від</span> 400 <span class="plan__currency">₴</span></p>
+            <ul class="plan__list">
+              <li class="plan__row"><span>Консультація лікаря</span><span class="plan__cost">від 400 ₴</span></li>
+              <li class="plan__row"><span>Панорамний знімок зубів</span><span class="plan__cost">від 450 ₴</span></li>
+              <li class="plan__row"><span>Комплексний чек-ап</span><span class="plan__cost">від 1 200 ₴</span></li>
+              <li class="plan__row"><span>Контрольний огляд</span><span class="plan__cost">від 300 ₴</span></li>
+            </ul>
+            <a class="btn btn--outline plan__btn" href="#booking">Записатися</a>
+          </article>
+
+          <article class="plan plan--featured">
+            <span class="plan__badge">Найпопулярніший</span>
+            <h3 class="plan__name">Лікування та видалення</h3>
+            <p class="plan__price"><span class="plan__from">від</span> 1 200 <span class="plan__currency">₴</span></p>
+            <ul class="plan__list">
+              <li class="plan__row"><span>Лікування карієсу</span><span class="plan__cost">від 1 500 ₴</span></li>
+              <li class="plan__row"><span>Лікування каналів</span><span class="plan__cost">від 3 500 ₴</span></li>
+              <li class="plan__row"><span>Лікування ясен</span><span class="plan__cost">від 1 800 ₴</span></li>
+              <li class="plan__row"><span>Видалення зуба</span><span class="plan__cost">від 1 200 ₴</span></li>
+            </ul>
+            <a class="btn btn--primary plan__btn" href="#booking">Записатися</a>
+          </article>
+
+          <article class="plan">
+            <h3 class="plan__name">Естетика та відновлення</h3>
+            <p class="plan__price"><span class="plan__from">від</span> 4 500 <span class="plan__currency">₴</span></p>
+            <ul class="plan__list">
+              <li class="plan__row"><span>Відбілювання</span><span class="plan__cost">від 4 500 ₴</span></li>
+              <li class="plan__row"><span>Коронка</span><span class="plan__cost">від 6 000 ₴</span></li>
+              <li class="plan__row"><span>Брекети</span><span class="plan__cost">від 30 000 ₴</span></li>
+              <li class="plan__row"><span>Елайнери</span><span class="plan__cost">від 55 000 ₴</span></li>
+            </ul>
+            <a class="btn btn--outline plan__btn" href="#booking">Записатися</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Результати ===== -->
+    <section class="results" id="results">
+      <div class="container">
+        <h2 class="results__title">Результати наших пацієнтів</h2>
+        <p class="results__subtitle">Так виглядає усмішка до та після лікування</p>
+
+        <div class="cards">
+          <article class="card result">
+            <img class="result__photo" src="img/result-1.jpg" alt="Результат відбілювання зубів у клініці Star Dent" width="384" height="260" loading="lazy" decoding="async">
+            <div class="result__details">
+              <h3 class="card__title">Відбілювання зубів</h3>
+              <p class="card__text">Тривалість: 1 візит</p>
+            </div>
+          </article>
+
+          <article class="card result">
+            <img class="result__photo" src="img/result-2.jpg" alt="Результат вирівнювання зубів елайнерами у клініці Star Dent" width="384" height="260" loading="lazy" decoding="async">
+            <div class="result__details">
+              <h3 class="card__title">Вирівнювання елайнерами</h3>
+              <p class="card__text">Тривалість: 6 місяців</p>
+            </div>
+          </article>
+
+          <article class="card result">
+            <img class="result__photo" src="img/result-3.jpg" alt="Результат протезування зубів коронками у клініці Star Dent" width="384" height="260" loading="lazy" decoding="async">
+            <div class="result__details">
+              <h3 class="card__title">Протезування коронками</h3>
+              <p class="card__text">Тривалість: 2 візити</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Запис на прийом ===== -->
+    <section class="booking" id="booking">
+      <div class="container">
+        <h2 class="booking__title">Запис на прийом</h2>
+        <p class="booking__subtitle">Передзвонимо протягом 15 хвилин у робочий час</p>
+
+        <form class="form" action="https://formspree.io/f/mnppyejj" method="post">
+          <input type="hidden" name="_subject" value="Заявка на прийом — сайт Star Dent">
+
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"
+                 style="position:absolute; left:-9999px">
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Ваші контакти</legend>
+
+            <label class="form__label" for="name">Ім'я</label>
+            <input class="form__field" type="text" id="name" name="name"
+                   placeholder="Олена" required>
+
+            <label class="form__label" for="phone">Телефон</label>
+            <input class="form__field" type="tel" id="phone" name="phone"
+                   placeholder="+380 __ ___ __ __"
+                   pattern="\+?[0-9]{10,13}"
+                   title="Введіть номер у форматі +380971234567"
+                   required>
+
+            <label class="form__label" for="doctor">Лікар</label>
+            <select class="form__field" id="doctor" name="doctor">
+              <option value="">Не має значення</option>
+              <option value="martyniuk">Олена Мартинюк — терапевт</option>
+              <option value="koval">Андрій Коваль — хірург</option>
+              <option value="savchuk">Ірина Савчук — ортодонт</option>
+              <option value="hnatiuk">Максим Гнатюк — ортопед</option>
+            </select>
+          </fieldset>
+
+          <fieldset class="form__group form__group--radio">
+            <legend class="form__legend">Як з вами зв'язатися</legend>
+
+            <div class="form__radio">
+              <input type="radio" id="call" name="contact" value="call" checked>
+              <label for="call">Подзвонити</label>
+            </div>
+
+            <div class="form__radio">
+              <input type="radio" id="chat" name="contact" value="chat">
+              <label for="chat">Написати в месенджер</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Коментар</legend>
+
+            <label class="form__label" for="note">Побажання до запису</label>
+            <textarea class="form__field" id="note" name="note" rows="4"
+                      minlength="10" maxlength="500"
+                      placeholder="Наприклад: хочу до Ірини Савчук після 18:00"></textarea>
+          </fieldset>
+
+          <div class="form__checkbox">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">Погоджуюсь на обробку персональних даних</label>
+          </div>
+
+          <button class="btn btn--primary form__submit" type="submit">Записатися</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Контакти + Footer ===== -->
+  <footer class="footer" id="contacts">
+    <section class="contacts">
+      <div class="container contacts__inner">
+        <div class="contacts__info">
+          <h2 class="contacts__title">Контакти</h2>
+
+          <div class="contacts__list">
+            <div class="contact-row">
+              <span class="contact-row__icon" aria-hidden="true"><img src="img/icon-address.svg" alt="" width="24" height="24"></span>
+              <div class="contact-row__copy">
+                <span class="contact-row__label">Адреса</span>
+                <span class="contact-row__value">м. Львів, вул. Личаківська, 42</span>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__icon" aria-hidden="true"><img src="img/phone.svg" alt="" width="24" height="24"></span>
+              <div class="contact-row__copy">
+                <span class="contact-row__label">Телефони</span>
+                <span class="contact-row__value">
+                  <a class="contacts__link" href="tel:+380320000000">+38 032 000 00 00</a>,
+                  <a class="contacts__link" href="tel:+380970000000">+38 097 000 00 00</a>
+                </span>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__icon" aria-hidden="true"><img src="img/clock.svg" alt="" width="24" height="24"></span>
+              <div class="contact-row__copy">
+                <span class="contact-row__label">Графік роботи</span>
+                <span class="contact-row__value">Пн–Пт 9:00–20:00, Сб 10:00–17:00, Нд — вихідний</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contacts__social-block">
+            <span class="contacts__social-label">Ми в соцмережах</span>
+            <ul class="contacts__social">
+              <li><a class="social-icon" href="#" aria-label="Instagram"><img src="img/instagram.svg" alt="" width="24" height="24"></a></li>
+              <li><a class="social-icon" href="#" aria-label="Facebook"><img src="img/facebook.svg" alt="" width="24" height="24"></a></li>
+              <li><a class="social-icon" href="#" aria-label="Telegram"><img src="img/telegram.svg" alt="" width="24" height="24"></a></li>
+            </ul>
+            <span class="contacts__handle">@stardent_lviv</span>
+          </div>
+
+          <a class="btn btn--primary" href="tel:+380970000000">Записатися на прийом</a>
+        </div>
+
+        <div class="contacts__map">
+          <img src="img/map-lviv.jpg" alt="Карта розташування клініки Star Dent на вулиці Личаківській, 42 у Львові" width="1176" height="720" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <div class="footer__bottom">
+      <div class="container footer__copy">
+        <p class="footer__text">© 2026 Star Dent. Усі права захищено.</p>
+        <p class="footer__text">Стоматологічна клініка для дорослих у Львові</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

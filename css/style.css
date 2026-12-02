@@ -1,0 +1,913 @@
+/* ---------- 1. База ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-weight: 400;
+  color: var(--graphite);
+  background-color: var(--white);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 2. Змінні ---------- */
+:root {
+  --graphite: #2A2D34;
+  --pink: #D6336C;
+  --grey-100: #F4F5F7;
+  --white: #FFFFFF;
+  --pink-dark: #B82B5C;
+  --muted: rgba(42, 45, 52, 0.7);
+  --line: rgba(42, 45, 52, 0.12);
+  --error: #E5484D;
+
+  /* відступи, крок 8 */
+  --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 32px; --sp-5: 48px;
+  --sp-6: 64px; --sp-7: 80px; /* два останні — для відступів секцій */
+
+  /* радіуси */
+  --r-sm: 8px; --r-md: 16px; --r-pill: 999px; --r-round: 50%;
+
+  /* тінь */
+  --shadow: 0 8px 20px rgba(214, 51, 108, 0.22), 0 20px 40px rgba(214, 51, 108, 0.28);
+}
+
+/* ---------- 3. Container ---------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto; /* центруємо*/
+  padding: 0;
+}
+
+/* ---------- 4. Типографіка ---------- */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 56px;
+  line-height: 64px;
+}
+
+h2 {
+  font-size: 40px;
+  line-height: 48px;
+}
+
+h3 {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+/* ---------- 5. Кнопка ---------- */
+.btn {
+  display: inline-flex; /* робить сам контейнер рядковим*/
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  min-height: 48px;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-sm);
+  font: inherit;
+  font-weight: 600;
+  line-height: 24px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+/* Варіанти — тільки кольори */
+.btn--primary { background: var(--pink); color: var(--white); } /* «Найпопулярніший» */
+.btn--primary:hover { background: var(--pink-dark); }
+
+.btn--outline { background: transparent; border-color: var(--pink); color: var(--pink); } /* «Інші пакети» */
+.btn--outline:hover { background: var(--pink); color: var(--white); }
+
+
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+a:focus-visible,
+.btn:focus-visible,
+.social-icon:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px; /* відступ від контуру */
+}
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ===== Header ===== */
+.header {
+  background: var(--white);
+}
+
+.header__inner {
+  position: relative; /* робить шапку точкою відліку для меню*/
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: 80px;
+}
+
+.logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-weight: 600;
+}
+
+.logo__image {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.logo__text {
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+  gap: var(--sp-4);
+}
+
+.menu__link {
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.menu__link:hover {
+  color: var(--pink);
+}
+
+/*бургер-меню*/
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px; /*зсуває цей 1 піксель, щоб він не займав навіть мікроскопічного місця.*/
+  padding: 0;
+  border: 0;
+  overflow: hidden; /*Прибирає внутрішні відступи й рамку*/
+  clip-path: inset(50%); /* обрізаємо все, лишається точка 1×1 */
+  white-space: nowrap;
+}
+
+.burger {
+  display: none; /*на ПК бургера немає*/
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative; /*точка відліку для темного шару */
+  display: flex;
+  align-items: center;
+  min-height: 640px;
+  padding: var(--sp-7) 0;
+  background-image: url("../img/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--graphite); /*запасний фон*/
+  color: var(--white);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1; /*шар лежить над фото*/
+  background: var(--graphite);
+  opacity: 0.6;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero__inner {
+  max-width: 690px;
+}
+
+.hero__title {
+  margin-bottom: var(--sp-3);
+}
+
+.hero__text {
+  margin-bottom: var(--sp-4);
+  font-size: 20px;
+  line-height: 32px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Поява першого екрана: заголовок, текст і кнопка — один за одним */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--sp-3));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__title { animation: fade-up 0.3s ease-out both; }
+.hero__text  { animation: fade-up 0.3s ease-out 0.1s both; }
+/* backwards замість both: після завершення анімація відпускає transform, тому hover кнопки (підйом) працює */
+.hero__btn   { animation: fade-up 0.3s ease-out 0.2s backwards; }
+
+/* ===== Services ===== */
+.services,
+.doctors,
+.pricing,
+.results {
+  padding: var(--sp-7) 0;
+}
+
+.services__title,
+.services__subtitle,
+.doctors__title,
+.doctors__subtitle,
+.pricing__title,
+.pricing__subtitle,
+.results__title,
+.results__subtitle {
+  text-align: center;
+}
+
+.services__subtitle,
+.doctors__subtitle,
+.pricing__subtitle,
+.results__subtitle {
+  margin-top: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 300px;
+  padding: var(--sp-4);
+  background: var(--grey-100);
+  border-radius: var(--r-md);
+}
+
+.card__icon,
+.contact-row__icon,
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-round);
+}
+
+.card__icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--sp-3);
+  background: rgba(214, 51, 108, 0.1);
+}
+
+.card__title {
+  margin-bottom: var(--sp-2);
+}
+
+/* ===== Doctors ===== */
+.doctors,
+.results {
+  background: var(--grey-100);
+}
+
+.doctors .card {
+  flex: 1 1 240px;
+}
+
+.doctor,
+.result {
+  padding: 0;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.doctor__details,
+.result__details {
+  padding: var(--sp-3);
+}
+
+.doctor .card__title,
+.result .card__title {
+  margin-bottom: var(--sp-1);
+}
+
+.doctor__photo {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  background: var(--grey-100);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+
+.doctor .card__text + .card__text {
+  margin-top: var(--sp-1);
+}
+
+/* ===== Pricing ===== */
+.pricing {
+  position: relative;
+  z-index: 0;
+  overflow: hidden; /* усе, що вилазить за межі секції, обрізається*/
+  background: var(--graphite);
+}
+
+.pricing__video {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.pricing::before { /*затемннення*/
+  content: ""; /*псевдоелемент*/
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--graphite);
+  opacity: 0.75;
+}
+
+.pricing .container {
+  position: relative;
+  z-index: 2;
+}
+
+.pricing__title {
+  color: var(--white);
+}
+
+.pricing__subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing__video {
+    display: none;
+  }
+  .pricing {
+    background: url("../img/pricing-poster.jpg") center / cover no-repeat;
+  }
+}
+
+.pricing__grid { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: stretch; } /* усі пакети однакової висоти */
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 300px;
+  padding: var(--sp-4);
+  background: var(--grey-100);
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plan:hover { background: var(--white); border-color: var(--pink); transform: translateY(-4px); box-shadow: var(--shadow); }
+
+.plan__name { margin-bottom: var(--sp-1); }
+.plan__price { margin-bottom: var(--sp-3); font-size: 40px; line-height: 48px; font-weight: 600; color: var(--graphite); } /* число */
+.plan__from { font-size: 16px; font-weight: 400; color: var(--muted); } /* від ... */
+.plan__currency { font-size: 24px; color: var(--muted); }
+.plan__list { margin-bottom: var(--sp-3); } 
+.plan__row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+.plan__row:first-child { padding-top: 0; } /* перший рядок без відступу зверху */
+.plan__cost { font-weight: 600; }
+.plan__btn { margin-top: auto; } /* кнопки в одну лінію знизу */
+
+.plan--featured { border-color: var(--pink); } /* рожева рамка завжди */
+.plan__badge {
+  position: absolute;
+  top: calc(-1 * var(--sp-2));
+  left: var(--sp-4);
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--pink);
+  color: var(--white);
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ===== Results ===== */
+.result__photo {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+
+.doctor__photo,
+.result__photo {
+  transition: transform 0.3s ease;
+}
+
+.doctor:hover .doctor__photo,
+.result:hover .result__photo {
+  transform: scale(1.06);
+}
+
+/* ===== Contacts+Footer ===== */
+.footer {
+  background: var(--graphite);
+  color: var(--white);
+}
+
+.contacts {
+  padding: var(--sp-7) 0 var(--sp-5);
+}
+
+.contacts__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+}
+
+.contacts__info,
+.contacts__map {
+  flex: 1 1 400px;
+}
+
+.contacts__title {
+  margin-bottom: var(--sp-3);
+}
+
+.contacts__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+}
+
+.contact-row__icon {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.contact-row__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.contact-row__label {
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-row__value {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.contacts__link {
+  transition: color 0.2s;
+}
+
+.contacts__link:hover {
+  color: var(--pink);
+}
+
+.contacts__social-block {
+  margin-bottom: var(--sp-4);
+}
+
+.contacts__social-label {
+  display: block;
+  margin-bottom: var(--sp-2);
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contacts__social {
+  display: flex;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.2s;
+}
+
+.social-icon:hover {
+  background: var(--pink);
+}
+
+.contacts__handle {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contacts__map img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer__bottom {
+  padding: var(--sp-3) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer__copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.footer__text {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== Запис на прийом ===== */
+.booking {
+  padding: var(--sp-7) 0;
+  background: var(--white);
+}
+
+.booking__title {
+  text-align: center;
+  color: var(--graphite);
+}
+
+.booking__subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-top: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+
+.booking .form {
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.booking .form__group { /* прибираємо рамку fieldset за замовчуванням */
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--sp-3);
+}
+
+.booking .form__legend {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--graphite);
+  margin-bottom: var(--sp-2);
+  padding: 0;
+}
+
+.booking .form__label {
+  display: block; /* підпис займає весь рядок,*/
+  margin-bottom: var(--sp-1);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--graphite);
+}
+
+.booking .form__field {
+  display: block; /* поле на окремому рядку*/
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  min-height: 48px;
+  margin-bottom: var(--sp-2);
+  font: inherit;
+  font-size: 15px;
+  color: var(--graphite);
+  background: var(--grey-100);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.booking .form__field:focus {
+  outline: none; /* браузерна синя обводка вимикається*/
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(214, 51, 108, 0.18);
+}
+
+.booking .form__field:user-invalid {
+  border-color: var(--error);
+}
+
+.booking textarea.form__field {
+  resize: vertical;
+}
+
+.booking .form__group--radio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.booking .form__radio {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.booking .form__radio label,
+.booking .form__checkbox label {
+  color: var(--graphite);
+  font-size: 15px;
+}
+
+.booking .form__checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-3);
+}
+
+.booking .form__submit {
+  width: 100%;
+  font-weight: 600;
+}
+
+/* ===== Таблиця розкладу ===== */
+.table-wrap {
+  margin-top: var(--sp-5);
+  overflow-x: auto; /* горизонтальна прокрутка*/
+  -webkit-overflow-scrolling: touch; /* плавна прокрутка на iOS*/
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--white);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse; /* об'єднує границі сусідніх комірок*/
+  min-width: 480px;
+}
+
+.schedule-table caption {
+  caption-side: bottom;
+  padding: var(--sp-2) var(--sp-3);
+  font-size: 13px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  font-size: 15px;
+}
+
+.schedule-table thead th {
+  background: var(--graphite);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.schedule-table tbody th {
+  font-weight: 600;
+  color: var(--graphite);
+}
+
+/*Смугасті рядки*/
+.schedule-table tbody tr:nth-child(even) { /*парні рядки тіла таблиці*/
+  background: var(--grey-100); 
+}
+
+/* ===== Адаптивність ===== */
+@media (max-width: 1240px) {
+  .container {
+    padding: 0 var(--sp-3);
+  }
+}
+
+@media (max-width: 900px) {
+  .services,
+  .doctors,
+  .pricing,
+  .results {
+    padding: var(--sp-6) 0;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: var(--sp-6) 0;
+  }
+
+  .doctor__photo {
+    height: 240px;
+  }
+
+  .plan { flex: 1 1 100%; } 
+  .plan--featured { order: -1; } /* на смартфоні головний пакет — угорі */
+
+  /* ---- Бургер-меню ---- */
+  .burger {
+    display: block;
+    position: relative; /*іконка- точка відліку для смужки span*/
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  .nav-toggle:focus-visible + .burger { /*Tab, з'являється рожева рамка*/
+    outline: 3px solid var(--pink);
+    outline-offset: 6px;
+    border-radius: 3px;
+  }
+
+  .burger span,
+  .burger span::before,
+  .burger span::after {
+    content: ""; /*без content псевдоелементи ::before і ::after не існують*/
+    position: absolute;
+    left: 0;
+    width: 28px;
+    height: 3px;
+    background: var(--graphite);
+    border-radius: 2px;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .burger span { top: 9px; }
+  .burger span::before { top: 0; transform: translateY(-9px) rotate(0deg); }
+  .burger span::after { top: 0; transform: translateY(9px) rotate(0deg); }
+
+  .header__nav { 
+    position: absolute;
+    top: 80px; /*нижче верху шапки*/
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: var(--white);
+    box-shadow: 0 16px 30px var(--line);
+    visibility: hidden;
+    transform: translateY(-130%); /*Меню сховане згори*/
+    transition: transform 0.3s ease, visibility 0.3s ease;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  }
+
+  .menu__link {
+    display: block;
+    padding: var(--sp-2) 0;
+  }
+
+  .nav-toggle:checked ~ .header__nav {
+    visibility: visible;
+    transform: translateY(0); /*меню розгорнуте*/
+  }
+
+  .nav-toggle:checked ~ .burger span { background: transparent; }
+  .nav-toggle:checked ~ .burger span::before { transform: translateY(0) rotate(45deg); }
+  .nav-toggle:checked ~ .burger span::after { transform: translateY(0) rotate(-45deg); }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .hero {
+    min-height: auto; /* без мінімальної висоти — висота за вмістом */
+    padding: var(--sp-5) 0;
+  }
+
+  .hero__text {
+    font-size: 16px;  
+    line-height: 24px;
+  }
+
+  .hero .btn,
+  .contacts .btn {
+    display: block; /*розтягується на всю ширину батька (.hero__inner)*/
+    text-align: center;
+  }
+
+  .services,
+  .doctors,
+  .pricing,
+  .results {
+    padding: var(--sp-5) 0;
+  }
+
+  .services__subtitle,
+  .doctors__subtitle,
+  .pricing__subtitle,
+  .results__subtitle {
+    margin-bottom: var(--sp-4);
+  }
+
+  .doctor__photo {
+    height: 200px;
+  }
+
+  .footer__copy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-1);
+  }
+}
+
+/* Людина вимкнула анімації в налаштуваннях системи — поважаємо це */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
